@@ -1396,8 +1396,8 @@ function Editor:InitControlPanel(frame)
 
 	section("Indentation")
 
-	checkbox("Insert spaces instead of tabs", "wire_expression2_editor_insert_spaces")
 	checkbox("Increase indentation after an opening brace", "wire_expression2_autoindent")
+	checkbox("Insert spaces instead of tabs", "wire_expression2_editor_insert_spaces")
 	checkbox("Auto-detect indentation", "wire_expression2_editor_detect_indentation", "Use the most common indentation in this file.")
 
 	local tab_size = vgui.Create("DNumSlider")
