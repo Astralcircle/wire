@@ -1481,15 +1481,15 @@ function Editor:InitControlPanel(frame)
 
 	sheet = self:AddControlPanelTab("Remote updater", "icon16/world.png", "Manage E2 chips remotely")
 
-	local update_list = vgui.Create("DButton", sheet.Panel)
-	update_list:Dock(TOP)
-	update_list:DockMargin(0, 0, 0, 2)
-	update_list:SetText("Refresh list (my chips)")
-
 	local update_all = vgui.Create("DButton", sheet.Panel)
-	update_all:Dock(TOP)
-	update_all:DockMargin(0, 0, 0, 2)
+	update_all:Dock(BOTTOM)
+	update_all:DockMargin(0, 2, 0, 0)
 	update_all:SetText("Refresh list (all chips)")
+
+	local update_list = vgui.Create("DButton", sheet.Panel)
+	update_list:Dock(BOTTOM)
+	update_list:DockMargin(0, 2, 0, 0)
+	update_list:SetText("Refresh list (my chips)")
 
 	local chip_list = control_list(sheet.Panel)
 
