@@ -538,7 +538,7 @@ function EDITOR:SyntaxColorLine(row)
 
 			end
 		elseif self:NextPattern("^[\128-\255]+") then
-			tokenname = "operator"
+			tokenname = "notfound"
 		else
 			self:NextCharacter()
 			tokenname = "operator"

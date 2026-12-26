@@ -275,7 +275,7 @@ function EDITOR:SyntaxColorLine(row)
 			self:NextCharacter()
 			tokenname = "memref"
 		elseif self:NextPattern("^[\128-\255]+") then
-			tokenname = "normal"
+			tokenname = "error"
 		else
 			self:NextCharacter()
 			tokenname = "normal"
