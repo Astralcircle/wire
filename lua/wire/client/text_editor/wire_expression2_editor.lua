@@ -1180,129 +1180,145 @@ function Editor:AddControlPanelTab(label, icon, tooltip)
 	local frame = self.C.Control
 	local panel = vgui.Create("DPanel")
 	local ret = frame.TabHolder:AddSheet(label, panel, icon, false, false, tooltip)
-	local old = ret.Tab.OnMousePressed
-
-	function ret.Tab.OnMousePressed(...)
-		timer.Simple(0.1, function() frame:ResizeAll() end) -- timers solve everything
-		old(...)
-	end
-
 	ret.Panel:SetBackgroundColor(Color(96, 96, 96, 255))
+	ret.Panel:DockPadding(4, 4, 4, 4)
 
 	return ret
 end
 
+local function control_list(parent)
+	local panel_list = vgui.Create("DPanelList", parent)
+	panel_list:Dock(FILL)
+	panel_list:SetPaintBackground(false)
+	panel_list:EnableVerticalScrollbar(true)
+	panel_list:SetSpacing(2)
+
+	return panel_list
+end
+
+local function mode_selector(panel_list, convar, modes)
+	local box = vgui.Create("DComboBox")
+	panel_list:AddItem(box)
+	box:SetSortItems(false)
+
+	local current = convar:GetInt()
+
+	for index, mode in ipairs(modes) do
+		local id = index - 1
+		box:AddChoice(mode[1], id)
+
+		if id == current then
+			box:SetValue(mode[1])
+			box:SetTooltip(mode[2])
+		end
+	end
+
+	function box:OnSelect(index, value, id)
+		self:SetTooltip(modes[index][2])
+		RunConsoleCommand(convar:GetName(), tostring(id))
+	end
+end
+
+local function track_chip_usage(label, chip, name, owner)
+	local hard_quota = GetConVar("wire_expression2_quotahard")
+	local soft_quota = GetConVar("wire_expression2_quotasoft")
+	local index = chip:EntIndex()
+
+	function label:Think()
+		if not IsValid(chip) then
+			self.Think = nil
+			return
+		end
+
+		local data = chip:GetOverlayData()
+
+		if not data then
+			return
+		end
+
+		local usage = data.prfcount / hard_quota:GetInt()
+		local extra = usage > 0.33 and string.format(" (+%i%%)", math.Round(usage * 100)) or ""
+
+		self:SetText(string.format(
+			"Name: %s\nEntIndex: %d\n%s\nCPU Time: %ius\nOPS: %i, %i%%%s",
+			name, index, owner, data.timebench * 1000000, data.prfbench, data.prfbench / soft_quota:GetInt() * 100, extra
+		))
+	end
+end
+
 function Editor:InitControlPanel(frame)
-	-- Add a property sheet to hold the tabs
-	local tabholder = vgui.Create("DPropertySheet", frame)
-	tabholder:SetPos(2, 4)
-	frame.TabHolder = tabholder
+	frame.TabHolder = vgui.Create("DPropertySheet", frame)
+	frame.TabHolder:Dock(FILL)
+	frame.TabHolder:DockMargin(2, 4, 2, 4)
 
-	-- They need to be resized one at a time... dirty fix incoming (If you know of a nicer way to do this, don't hesitate to fix it.)
-	local function call_next(t, n)
-		local obj = t[n]
-		local pnl = obj[1]
+	local sheet = self:AddControlPanelTab("Editor", "icon16/wrench.png", "Editor settings")
+	local dlist = control_list(sheet.Panel)
 
-		if pnl and pnl:IsValid() then
-			local x, y = obj[2], obj[3]
-			pnl:SetPos(x, y)
-			local w, h = pnl:GetParent():GetSize()
-			local wofs, hofs = w - x * 2, h - y * 2
-			pnl:SetSize(wofs, hofs)
+	local function section(title)
+		local heading = vgui.Create("DLabel")
+		heading:SetFont("DermaDefaultBold")
+		heading:SetText(title)
+		heading:SetTall(24)
+		heading:SetContentAlignment(1)
+		heading:SetTextColor(color_white)
+		dlist:AddItem(heading)
+	end
+
+	local function checkbox(text, convar, tooltip)
+		local check = vgui.Create("DCheckBoxLabel")
+		dlist:AddItem(check)
+		check:SetConVar(convar)
+		check:SetText(text)
+		check:SizeToContents()
+
+		if tooltip then
+			check:SetTooltip(tooltip)
 		end
 
-		n = n + 1
-
-		if n <= #t then
-			timer.Simple(0, function() call_next(t, n) end)
-		end
+		return check
 	end
 
-	function frame:ResizeAll()
-		timer.Simple(0, function()
-			call_next(self.ResizeObjects, 1)
-		end)
-	end
-
-	-- Resize them at the right times
-	local oldFrameSetSize = frame.SetSize
-
-	function frame:SetSize(...)
-		self:ResizeAll()
-		oldFrameSetSize(self, ...)
-	end
-
-	local oldFrameSetVisible = frame.SetVisible
-
-	function frame:SetVisible(...)
-		self:ResizeAll()
-		oldFrameSetVisible(self, ...)
-	end
-
-	-- Function to add more objects to resize automatically
-	frame.ResizeObjects = {}
-
-	function frame:AddResizeObject(...)
-		self.ResizeObjects[#self.ResizeObjects + 1] = { ... }
-	end
-
-	-- Our first object to auto resize is the tabholder. This sets it to position 2,4 and with a width and height offset of w-4, h-8.
-	frame:AddResizeObject(tabholder, 2, 4)
-
-	-- ------------------------------------------- EDITOR TAB
-	local sheet = self:AddControlPanelTab("Editor", "icon16/wrench.png", "Options for the editor itself.")
-
-	-- WINDOW BORDER COLORS
-
-	local dlist = vgui.Create("DPanelList", sheet.Panel)
-	dlist.Paint = function() end
-	frame:AddResizeObject(dlist, 4, 4)
-	dlist:EnableVerticalScrollbar(true)
-
-	-- Color Mixer PANEL - Houses label, combobox, mixer, reset button & reset all button.
-	local mix_panel = vgui.Create("panel")
-	mix_panel:SetTall(240)
-	dlist:AddItem(mix_panel)
+	local mix_panel = vgui.Create("Panel")
+	mix_panel:SetTall(226)
 
 	do
-		-- Label
-		local label = vgui.Create("DLabel", mix_panel)
-		label:Dock(TOP)
-		label:SetText("Syntax Colors")
-		label:SizeToContents()
-
-		-- Dropdown box of convars to change ( affects editor colors )
 		local box = vgui.Create("DComboBox", mix_panel)
 		box:Dock(TOP)
-		box:SetValue("Color feature")
-		local active = nil
 
-		-- Mixer
 		local mixer = vgui.Create("DColorMixer", mix_panel)
 		mixer:Dock(FILL)
 		mixer:SetPalette(true)
 		mixer:SetAlphaBar(true)
 		mixer:SetWangs(true)
 
+		local active = "background"
+
 		function mixer.ValueChanged(_, clr)
 			self:SetSyntaxColor(active, clr)
 		end
 
-		for k, _ in pairs(colors_convars) do
-			box:AddChoice(k)
+		local names = {
+			dblclickhighlight = "Matching word highlight",
+			eventname = "Event name",
+			notfound = "Unrecognized code",
+			ppcommand = "Preprocessor command",
+			ppcommandargs = "Preprocessor arguments",
+			typename = "Type name",
+			userfunction = "User-defined function",
+		}
+
+		for key in SortedPairs(colors_convars) do
+			box:AddChoice(names[key] or string.upper(string.sub(key, 1, 1)) .. string.sub(key, 2), key)
 		end
 
 		function box:OnSelect(index, value, data)
-			-- DComboBox doesn't have a method for getting active value ( to my knowledge )
-			-- Therefore, cache it, we're in a local scope so we're fine.
-			active = value
+			active = data
 			mixer:SetColor(colors[active] or Color(255, 255, 255))
 		end
 
-		-- Reset ALL button
 		local reset_all = vgui.Create("DButton", mix_panel)
 		reset_all:Dock(BOTTOM)
-		reset_all:SetText("Reset ALL to Default")
+		reset_all:SetText("Reset all colors")
 
 		function reset_all.DoClick()
 			for k, v in pairs(colors_defaults) do
@@ -1312,79 +1328,73 @@ function Editor:InitControlPanel(frame)
 			mixer:SetColor(colors_defaults[active])
 		end
 
-		-- Reset to default button
 		local reset = vgui.Create("DButton", mix_panel)
 		reset:Dock(BOTTOM)
-		reset:SetText("Set to Default")
+		reset:SetText("Reset selected color")
 
 		function reset.DoClick()
 			self:SetSyntaxColor(active, colors_defaults[active])
 			mixer:SetColor(colors_defaults[active])
 		end
 
-		-- Select a convar to be displayed automatically
 		box:ChooseOptionID(1)
 	end
 
-	--- - FONTS
+	section("Font and size")
 
-	local font_label = vgui.Create("DLabel")
-	dlist:AddItem(font_label)
-	font_label:SetText("Font:                                   Font Size:")
-	font_label:SizeToContents()
-	font_label:SetPos(10, 0)
+	local font_row = vgui.Create("Panel")
+	font_row:SetTall(25)
+	dlist:AddItem(font_row)
 
-	local temp = vgui.Create("Panel")
-	temp:SetTall(25)
-	dlist:AddItem(temp)
+	local font_select = vgui.Create("DComboBox", font_row)
 
-	local font_select = vgui.Create("DComboBox", temp)
-	-- dlist:AddItem( FontSelect )
-	function font_select.OnSelect(panel, index, value)
-		if value == "Custom..." then
-			Derma_StringRequestNoBlur("Enter custom font:", "", "", function(value)
-				self:ChangeFont(value, self.FontSizeConVar:GetInt())
-				RunConsoleCommand("wire_expression2_editor_font", value)
-			end)
-		else
-			value = string.gsub(value, " %b()", "") -- Remove description
-			self:ChangeFont(value, self.FontSizeConVar:GetInt())
-			RunConsoleCommand("wire_expression2_editor_font", value)
-		end
+	local function apply_font(name)
+		font_select:SetValue(name)
+		self:ChangeFont(name, self.FontSizeConVar:GetInt())
+		RunConsoleCommand("wire_expression2_editor_font", name)
 	end
 
-	for k, v in pairs(self.Fonts) do
-		font_select:AddChoice(k .. (v ~= "" and " (" .. v .. ")" or ""))
+	function font_select.OnSelect(panel, index, value, name)
+		if name then
+			apply_font(name)
+			return
+		end
+
+		panel:SetValue(self.FontConVar:GetString())
+		Derma_StringRequestNoBlur("Enter custom font:", "", "", apply_font)
+	end
+
+	for name, description in pairs(self.Fonts) do
+		font_select:AddChoice(name .. (description ~= "" and " (" .. description .. ")" or ""), name)
 	end
 
 	font_select:AddChoice("Custom...")
-	font_select:SetSize(240 - 50 - 4, 20)
+	font_select:SetValue(self.FontConVar:GetString())
 
-	local font_size_select = vgui.Create("DComboBox", temp)
+	local font_size_select = vgui.Create("DComboBox", font_row)
 
-	function font_size_select.OnSelect(panel, index, value)
-		value = string.gsub(value, " %b()", "")
-		self:ChangeFont(self.FontConVar:GetString(), tonumber(value))
-		RunConsoleCommand("wire_expression2_editor_font_size", value)
+	function font_size_select.OnSelect(panel, index, value, font_size)
+		self:ChangeFont(self.FontConVar:GetString(), font_size)
+		RunConsoleCommand("wire_expression2_editor_font_size", tostring(font_size))
 	end
 
 	for i = 11, 26 do
-		font_size_select:AddChoice(i .. (i == 16 and " (Default)" or ""))
+		font_size_select:AddChoice(i .. (i == 16 and " (default)" or ""), i)
 	end
 
-	font_size_select:SetPos(font_select:GetWide() + 4, 0)
-	font_size_select:SetSize(50, 20)
+	font_size_select:SetValue(self.FontSizeConVar:GetString())
+	font_size_select:SetWide(90)
+	font_size_select:Dock(RIGHT)
+	font_size_select:DockMargin(4, 0, 0, 0)
+	font_select:Dock(FILL)
 
-	local antialias_editor = vgui.Create("DCheckBoxLabel")
-	dlist:AddItem(antialias_editor)
-	antialias_editor:SetConVar("wire_expression2_editor_font_antialiasing")
-	antialias_editor:SetText("Enable antialiasing")
-	antialias_editor:SizeToContents()
-	antialias_editor:SetTooltip("Enables antialiasing of the editor's text.")
+	local antialias_editor = checkbox("Enable antialiasing", "wire_expression2_editor_font_antialiasing")
 
 	function antialias_editor.OnChange(check, val)
 		self:ChangeFont(self.FontConVar:GetString(), self.FontSizeConVar:GetInt())
 	end
+
+	section("Indentation")
 
 	local tab_size = vgui.Create("DNumSlider")
 	dlist:AddItem(tab_size)
@@ -1393,257 +1403,103 @@ function Editor:InitControlPanel(frame)
 	tab_size:SetDecimals(0)
 	tab_size:SetConVar("wire_expression2_editor_tab_size")
 
-	local insert_spaces = vgui.Create("DCheckBoxLabel")
-	dlist:AddItem(insert_spaces)
-	insert_spaces:SetConVar("wire_expression2_editor_insert_spaces")
-	insert_spaces:SetText("Insert spaces instead of tabs")
-	insert_spaces:SizeToContents()
+	checkbox("Insert spaces instead of tabs", "wire_expression2_editor_insert_spaces")
+	checkbox("Auto-detect indentation", "wire_expression2_editor_detect_indentation", "Use the most common indentation in this tab. If tied, use the setting above.")
+	checkbox("Increase indentation after an opening brace", "wire_expression2_autoindent")
 
-	local detect_indentation = vgui.Create("DCheckBoxLabel")
-	dlist:AddItem(detect_indentation)
-	detect_indentation:SetConVar("wire_expression2_editor_detect_indentation")
-	detect_indentation:SetText("Auto-detect indentation")
-	detect_indentation:SizeToContents()
-	detect_indentation:SetTooltip("Use the most common indentation in this tab. If neither style wins, use the setting above.")
+	section("Autocomplete")
+	checkbox("Enable autocomplete", "wire_expression2_autocomplete")
+	checkbox("Show suggestion details", "wire_expression2_autocomplete_moreinfo")
+	checkbox("Highlight the completed word", "wire_expression2_autocomplete_highlight_after_use", "In E2, this applies to variables and constants.")
 
-	local label = vgui.Create("DLabel")
-	dlist:AddItem(label)
-	label:SetText("Auto completion options")
-	label:SizeToContents()
+	local controls_label = vgui.Create("DLabel")
+	dlist:AddItem(controls_label)
+	controls_label:SetText("Keyboard and mouse controls")
+	controls_label:SizeToContents()
 
-	local auto_complete = vgui.Create("DCheckBoxLabel")
-	dlist:AddItem(auto_complete)
-	auto_complete:SetConVar("wire_expression2_autocomplete")
-	auto_complete:SetText("Auto Completion")
-	auto_complete:SizeToContents()
-	auto_complete:SetTooltip("Enable/disable auto completion in the E2 editor.")
+	mode_selector(dlist, GetConVar("wire_expression2_autocomplete_controlstyle"), {
+		{ "Default", "Select with Tab or Ctrl+Tab. Accept with Enter or Space. Cancel with an arrow key." },
+		{ "Visual C# style", "Select with the arrow keys. Accept with Tab, Enter or Space.\nCtrl+Space accepts the first match. Ctrl+B validates the code." },
+		{ "Mouse wheel", "Select with the mouse wheel. Middle-click to accept." },
+		{ "Mouse wheel and Enter", "Select with the mouse wheel. Press Enter to accept." },
+		{ "Eclipse style", "Press Enter for the first match or Tab to browse with the arrow keys.\nPress Enter to accept or Space to cancel." },
+		{ "Atom/IntelliJ style", "Select with the arrow keys. Accept with Tab or Enter." },
+	})
 
-	local auto_complete_extra = vgui.Create("DCheckBoxLabel")
-	dlist:AddItem(auto_complete_extra)
-	auto_complete_extra:SetConVar("wire_expression2_autocomplete_moreinfo")
-	auto_complete_extra:SetText("More Info (for AC)")
-	auto_complete_extra:SizeToContents()
-	auto_complete_extra:SetTooltip("Enable/disable additional information for auto completion.")
+	section("Tabs and sessions")
+	checkbox("Open files in a new tab", "wire_expression2_new_tab_on_open")
+	checkbox("Save tabs on close", "wire_expression2_editor_savetabs", "Remember the paths of open files saved to disk.")
+	checkbox("Restore tabs from the last session", "wire_expression2_editor_openoldtabs", "Reopen saved files from the previous session.")
 
-	label = vgui.Create("DLabel")
-	dlist:AddItem(label)
-	label:SetText("Auto completion control style")
-	label:SizeToContents()
+	section("Editor behavior")
+	checkbox("Show cursor position", "wire_expression2_editor_display_caret_pos")
+	checkbox("Highlight matching words on double-click", "wire_expression2_editor_highlight_on_double_click")
 
-	local auto_complete_control_options = vgui.Create("DComboBox")
-	dlist:AddItem(auto_complete_control_options)
-
-	local modes = {}
-	modes["Default"] = { 0, "Current mode:\nTab/CTRL+Tab to choose item;\nEnter/Space to use;\nArrow keys to abort." }
-	modes["Visual C# Style"] = { 1, "Current mode:\nCtrl+Space to use the top match;\nArrow keys to choose item;\nTab/Enter/Space to use;\nCode validation hotkey (ctrl+space) moved to ctrl+b." }
-	modes["Scroller"] = { 2, "Current mode:\nMouse scroller to choose item;\nMiddle mouse to use." }
-	modes["Scroller w/ Enter"] = { 3, "Current mode:\nMouse scroller to choose item;\nEnter to use." }
-	modes["Eclipse Style"] = { 4, "Current mode:\nEnter to use top match;\nTab to enter auto completion menu;\nArrow keys to choose item;\nEnter to use;\nSpace to abort." }
-	modes["Atom/IntelliJ style"] = { 5, "Current mode:\nTab/Enter to use;\nArrow keys to choose." }
-	-- modes["Qt Creator Style"]			= { 6, "Current mode:\nCtrl+Space to enter auto completion menu;\nSpace to abort; Enter to use top match." } <-- probably wrong. I'll check about adding Qt style later.
-
-	for k, _ in pairs(modes) do
-		auto_complete_control_options:AddChoice(k)
-	end
-
-	modes[0] = modes["Default"][2]
-	modes[1] = modes["Visual C# Style"][2]
-	modes[2] = modes["Scroller"][2]
-	modes[3] = modes["Scroller w/ Enter"][2]
-	modes[4] = modes["Eclipse Style"][2]
-	modes[5] = modes["Atom/IntelliJ style"][2]
-	auto_complete_control_options:SetTooltip(modes[GetConVar("wire_expression2_autocomplete_controlstyle"):GetInt()])
-
-	function auto_complete_control_options:OnSelect(index, value)
-		self:SetTooltip(modes[value][2])
-		RunConsoleCommand("wire_expression2_autocomplete_controlstyle", modes[value][1])
-	end
-
-	local highlight_on_use = vgui.Create("DCheckBoxLabel")
-	dlist:AddItem(highlight_on_use)
-	highlight_on_use:SetConVar("wire_expression2_autocomplete_highlight_after_use")
-	highlight_on_use:SetText("Highlight word after AC use.")
-	highlight_on_use:SizeToContents()
-	highlight_on_use:SetTooltip("Enable/Disable highlighting of the entire word after using auto completion.\nIn E2, this is only for variables/constants, not functions.")
-
-	label = vgui.Create("DLabel")
-	dlist:AddItem(label)
-	label:SetText("Other options")
-	label:SizeToContents()
-
-	local new_tab_on_open = vgui.Create("DCheckBoxLabel")
-	dlist:AddItem(new_tab_on_open)
-	new_tab_on_open:SetConVar("wire_expression2_new_tab_on_open")
-	new_tab_on_open:SetText("New tab on open")
-	new_tab_on_open:SizeToContents()
-	new_tab_on_open:SetTooltip("Enable/disable loaded files opening in a new tab.\nIf disabled, loaded files will be opened in the current tab.")
-
-	local save_tabs_on_close = vgui.Create("DCheckBoxLabel")
-	dlist:AddItem(save_tabs_on_close)
-	save_tabs_on_close:SetConVar("wire_expression2_editor_savetabs")
-	save_tabs_on_close:SetText("Save tabs on close")
-	save_tabs_on_close:SizeToContents()
-	save_tabs_on_close:SetTooltip("Save the currently opened tab file paths on shutdown.\nOnly saves tabs whose files are saved.")
-
-	local open_old_tabs = vgui.Create("DCheckBoxLabel")
-	dlist:AddItem(open_old_tabs)
-	open_old_tabs:SetConVar("wire_expression2_editor_openoldtabs")
-	open_old_tabs:SetText("Open old tabs on load")
-	open_old_tabs:SizeToContents()
-	open_old_tabs:SetTooltip("Open the tabs from the last session on load.\nOnly tabs whose files were saved before disconnecting from the server are stored.")
-
-	local display_caret_pos = vgui.Create("DCheckBoxLabel")
-	dlist:AddItem(display_caret_pos)
-	display_caret_pos:SetConVar("wire_expression2_editor_display_caret_pos")
-	display_caret_pos:SetText("Show Caret Position")
-	display_caret_pos:SizeToContents()
-	display_caret_pos:SetTooltip("Shows the position of the caret.")
-
-	local highlight_on_double_click = vgui.Create("DCheckBoxLabel")
-	dlist:AddItem(highlight_on_double_click)
-	highlight_on_double_click:SetConVar("wire_expression2_editor_highlight_on_double_click")
-	highlight_on_double_click:SetText("Highlight copies of selected word")
-	highlight_on_double_click:SizeToContents()
-	highlight_on_double_click:SetTooltip("Find all identical words and highlight them after a double-click.")
-
-	local world_clicker = vgui.Create("DCheckBoxLabel")
-	dlist:AddItem(world_clicker)
-	world_clicker:SetConVar("wire_expression2_editor_worldclicker")
-	world_clicker:SetText("Enable Clicking Outside Editor")
-	world_clicker:SizeToContents()
+	local world_clicker = checkbox("Allow clicks outside the editor", "wire_expression2_editor_worldclicker")
 
 	function world_clicker.OnChange(pnl, value)
 		self:GetParent():SetWorldClicker(value)
 	end
 
-	local scroll_to_warning = vgui.Create("DCheckBoxLabel")
-	dlist:AddItem(scroll_to_warning)
-	scroll_to_warning:SetConVar("wire_expression2_editor_show_warning_on_validate")
-	scroll_to_warning:SetText("Scroll to warning on validate")
-	scroll_to_warning:SizeToContents()
-	scroll_to_warning:SetTooltip("Scrolls to the topmost warning in the editor on validate.")
+	checkbox("Scroll to the first warning after validation", "wire_expression2_editor_show_warning_on_validate")
 
-	--------------------------------------------- EXPRESSION 2 TAB
-	sheet = self:AddControlPanelTab("Expression 2", "icon16/computer.png", "Options for Expression 2.")
+	section("Syntax colors")
+	dlist:AddItem(mix_panel)
 
-	dlist = vgui.Create("DPanelList", sheet.Panel)
-	dlist.Paint = function() end
-	frame:AddResizeObject(dlist, 2, 2)
-	dlist:EnableVerticalScrollbar(true)
+	sheet = self:AddControlPanelTab("Expression 2", "icon16/computer.png", "Expression 2 settings")
+	dlist = control_list(sheet.Panel)
 
-	label = vgui.Create("DLabel")
-	dlist:AddItem(label)
-	label:SetText("Clientside expression 2 options")
-	label:SizeToContents()
+	local function whitelist(text, convar)
+		local caption = vgui.Create("DLabel")
+		caption:SetText(text)
+		caption:SizeToContents()
+		dlist:AddItem(caption)
 
-	local auto_indent = vgui.Create("DCheckBoxLabel")
-	dlist:AddItem(auto_indent)
-	auto_indent:SetConVar("wire_expression2_autoindent")
-	auto_indent:SetText("Auto indenting")
-	auto_indent:SizeToContents()
-	auto_indent:SetTooltip("Enable/disable auto indenting.")
-
-	local con_cmd = vgui.Create("DCheckBoxLabel")
-	dlist:AddItem(con_cmd)
-	con_cmd:SetConVar("wire_expression2_concmd")
-	con_cmd:SetText("concmd")
-	con_cmd:SizeToContents()
-	con_cmd:SetTooltip("Allow/disallow the E2 from running console commands on you.")
-
-	label = vgui.Create("DLabel")
-	dlist:AddItem(label)
-	label:SetText("Concmd whitelist")
-	label:SizeToContents()
-
-	local concmd_whitelist = vgui.Create("DTextEntry")
-	dlist:AddItem(concmd_whitelist)
-	concmd_whitelist:SetConVar("wire_expression2_concmd_whitelist")
-	concmd_whitelist:SetTooltip("Separate the commands with commas.")
-
-	local con_var = vgui.Create("DCheckBoxLabel")
-	dlist:AddItem(con_var)
-	con_var:SetConVar("wire_expression2_convar")
-	con_var:SetText("convar")
-	con_var:SizeToContents()
-	con_var:SetTooltip("Allow/disallow the E2 from getting convar values from your player.")
-
-	label = vgui.Create("DLabel")
-	dlist:AddItem(label)
-	label:SetText("Convar whitelist")
-	label:SizeToContents()
-
-	local convar_whitelist = vgui.Create("DTextEntry")
-	dlist:AddItem(convar_whitelist)
-	convar_whitelist:SetConVar("wire_expression2_convar_whitelist")
-	convar_whitelist:SetTooltip("Separate the convars with commas.")
-
-	label = vgui.Create("DLabel")
-	dlist:AddItem(label)
-	label:SetText("Expression 2 block comment style")
-	label:SizeToContents()
-
-	local block_comment_style = vgui.Create("DComboBox")
-	dlist:AddItem(block_comment_style)
-
-	local block_comment_modes = {}
-	block_comment_modes["New (alt 1)"] = {
-		0, [[Current mode:
-#[
-Text here
-Text here
-]#]]
-	}
-	block_comment_modes["New (alt 2)"] = {
-		1, [[Current mode:
-#[Text here
-Text here]# ]]
-	}
-	block_comment_modes["Old"] = {
-		2, [[Current mode:
-#Text here
-#Text here]]
-	}
-
-	for k, _ in pairs(block_comment_modes) do
-		block_comment_style:AddChoice(k)
+		local entry = vgui.Create("DTextEntry")
+		entry:SetConVar(convar)
+		entry:SetTooltip("Separate names with commas.")
+		dlist:AddItem(entry)
 	end
 
-	block_comment_modes[0] = block_comment_modes["New (alt 1)"][2]
-	block_comment_modes[1] = block_comment_modes["New (alt 2)"][2]
-	block_comment_modes[2] = block_comment_modes["Old"][2]
-	block_comment_style:SetTooltip(block_comment_modes[self.BlockCommentStyleConVar:GetInt()])
+	section("Console commands")
+	checkbox("Allow E2 to run console commands", "wire_expression2_concmd")
+	whitelist("Allowed commands (comma-separated)", "wire_expression2_concmd_whitelist")
 
-	function block_comment_style:OnSelect(index, value)
-		self:SetTooltip(block_comment_modes[value][2])
-		RunConsoleCommand("wire_expression2_editor_block_comment_style", block_comment_modes[value][1])
-	end
+	section("Console variables")
+	checkbox("Allow E2 to read console variables", "wire_expression2_convar")
+	whitelist("Allowed variables (comma-separated)", "wire_expression2_convar_whitelist")
 
-	local ops_sync_checkbox = vgui.Create("DCheckBoxLabel")
-	dlist:AddItem(ops_sync_checkbox)
-	ops_sync_checkbox:SetConVar("wire_expression_ops_sync_subscribe")
-	ops_sync_checkbox:SetText("ops/cpu usage syncing for remote uploader (Admin only)")
-	ops_sync_checkbox:SizeToContents()
-	ops_sync_checkbox:SetTooltip("Opt into live ops/cpu usage for all E2s on the server via the remote uploader tab. If you're not admin, this checkbox does nothing.")
+	section("Block comments")
+	mode_selector(dlist, self.BlockCommentStyleConVar, {
+		{ "Place markers on separate lines", "#[\nFirst line\nSecond line\n]#" },
+		{ "Wrap the selection with markers", "#[First line\nSecond line]#" },
+		{ "Prefix each line with #", "#First line\n#Second line" },
+	})
 
-	-- ------------------------------------------- REMOTE UPDATER TAB
-	sheet = self:AddControlPanelTab("Remote Updater", "icon16/world.png", "Manage your E2s from far away.")
+	section("Remote updater")
+	checkbox("Sync ops and CPU usage (admins only)", "wire_expression_ops_sync_subscribe", "Show live usage for all E2 chips while the remote updater is open.")
 
-	dlist = vgui.Create("DPanelList", sheet.Panel)
-	dlist.Paint = function() end
-	frame:AddResizeObject(dlist, 2, 2)
-	dlist:EnableVerticalScrollbar(true)
-	dlist:SetSpacing(2)
+	sheet = self:AddControlPanelTab("Remote updater", "icon16/world.png", "Manage E2 chips remotely")
 
-	local dlist2 = vgui.Create("DPanelList")
-	dlist:AddItem(dlist2)
-	dlist2:EnableVerticalScrollbar(true)
-	-- frame:AddResizeObject( dlist2, 2,2 )
-	-- dlist2:SetTall( 444 )
-	dlist2:SetSpacing(1)
+	local update_list = vgui.Create("DButton", sheet.Panel)
+	update_list:Dock(TOP)
+	update_list:DockMargin(0, 0, 0, 2)
+	update_list:SetText("Refresh list (my chips)")
+
+	local update_all = vgui.Create("DButton", sheet.Panel)
+	update_all:Dock(TOP)
+	update_all:DockMargin(0, 0, 0, 2)
+	update_all:SetText("Refresh list (all chips)")
+
+	local chip_list = control_list(sheet.Panel)
 
 	local painted = 0
 	local opened = false
-	dlist2.Paint = function() painted = SysTime() + 0.05 end
+
+	function chip_list:Paint()
+		painted = SysTime() + 0.05
+	end
+
 	timer.Create("wire_expression2_ops_sync_check", 0, 0, function()
 		if painted > SysTime() and not opened then
 			opened = true
@@ -1657,19 +1513,14 @@ Text here]# ]]
 		end
 	end)
 
-	local update_list = vgui.Create("DButton")
-	update_list:SetText("Update List (Show only yours)")
-	dlist:AddItem(update_list)
-
-	function update_list:DoClick(showall)
+	function update_list:DoClick(show_all)
 		local chips = ents.FindByClass("gmod_wire_expression2")
-		dlist2:Clear()
-		local size = 0
+		chip_list:Clear()
 
 		for _, v in ipairs(chips) do
 			local ply = v:GetInstancePlayer()
 
-			if IsValid(ply) and ply == LocalPlayer() or showall then
+			if show_all or IsValid(ply) and ply == LocalPlayer() then
 				local nick
 
 				if not ply or not ply:IsValid() then
@@ -1700,8 +1551,7 @@ Text here]# ]]
 					draw.RoundedBox(1, 0, 0, w, h, Color(65, 105, 255, 100))
 				end
 
-				dlist2:AddItem(panel)
-				size = size + panel:GetTall() + 1
+				chip_list:AddItem(panel)
 
 				local label = vgui.Create("DLabel", panel)
 				local idx = v:EntIndex()
@@ -1719,10 +1569,11 @@ Text here]# ]]
 					owner_str = "Owner: " .. nick
 				end
 
-				local str = string.format("Name: %s\nEntity ID: '%d'\n%s", name, idx, owner_str)
+				local str = string.format("Name: %s\n%s\nEntity index: %d", name, owner_str, idx)
 
 				if LocalPlayer():IsAdmin() then
-					str = string.format("Name: %s\nEntity ID: '%d'\n%i ops, %i%% %s\ncpu time: %ius\n%s", name, idx, 0, 0, "", 0, owner_str)
+					str = str .. "\nCPU Time: 0us\nOPS: 0, 0%"
+					track_chip_usage(label, v, name, owner_str)
 				end
 
 				label:SetText(str)
@@ -1732,91 +1583,54 @@ Text here]# ]]
 				label:SetPos(4, 4)
 				label:SetTextColor(Color(255, 255, 255, 255))
 
-				if LocalPlayer():IsAdmin() then
-					local hardquota = GetConVar("wire_expression2_quotahard")
-					local softquota = GetConVar("wire_expression2_quotasoft")
+				local upload = vgui.Create("DButton", panel)
+				upload:SetText("Upload")
+				upload:SetSize(57, 18)
 
-					function label:Think()
-						if not IsValid(v) then
-							label.Think = function() end
-							return
-						end
-
-						local data = v:GetOverlayData()
-
-						if data then
-							local prfbench = data.prfbench
-							local prfcount = data.prfcount
-							local timebench = data.timebench
-
-							local e2_hardquota = hardquota:GetInt()
-							local e2_softquota = softquota:GetInt()
-
-							local hardtext = (prfcount / e2_hardquota > 0.33) and "(+" .. tostring(math.Round(prfcount / e2_hardquota * 100)) .. "%)" or ""
-
-							label:SetText(string.format(
-								"Name: %s\nEntity ID: '%d'\n%i ops, %i%% %s\ncpu time: %ius\n%s",
-								name, idx,
-								prfbench, prfbench / e2_softquota * 100, hardtext,
-								timebench * 1000000,
-								owner_str
-							))
-						end
-					end
+				function upload:DoClick()
+					WireLib.Expression2Upload(v)
 				end
 
-				do
-					local btn = vgui.Create("DButton", panel)
-					btn:SetText("Upload")
-					btn:SetSize(57, 18)
-					timer.Simple(0, function() btn:SetPos(panel:GetWide() - btn:GetWide() * 2 - 6, 4) end)
+				local download = vgui.Create("DButton", panel)
+				download:SetText("Download")
+				download:SetSize(57, 18)
 
-					function btn:DoClick()
-						WireLib.Expression2Upload(v)
-					end
+				function download:DoClick()
+					RunConsoleCommand("wire_expression_requestcode", v:EntIndex())
 				end
 
-				do
-					local btn = vgui.Create("DButton", panel)
-					btn:SetText("Download")
-					btn:SetSize(57, 18)
-					timer.Simple(0, function() btn:SetPos(panel:GetWide() - btn:GetWide() - 4, 4) end)
+				local halt = vgui.Create("DButton", panel)
+				halt:SetText("Halt execution")
+				halt:SetSize(75, 18)
 
-					function btn:DoClick()
-						RunConsoleCommand("wire_expression_requestcode", v:EntIndex())
-					end
+				function halt:DoClick()
+					RunConsoleCommand("wire_expression_forcehalt", v:EntIndex())
 				end
 
-				do
-					local btn = vgui.Create("DButton", panel)
-					btn:SetText("Halt execution")
-					btn:SetSize(75, 18)
-					timer.Simple(0, function() btn:SetPos(panel:GetWide() - btn:GetWide() - 4, 24) end)
+				local reset = vgui.Create("DButton", panel)
+				reset:SetText("Reset")
+				reset:SetSize(39, 18)
 
-					function btn:DoClick()
-						RunConsoleCommand("wire_expression_forcehalt", v:EntIndex())
-					end
+				function reset:DoClick()
+					RunConsoleCommand("wire_expression_reset", v:EntIndex())
+				end
 
-					local btn2 = vgui.Create("DButton", panel)
-					btn2:SetText("Reset")
-					btn2:SetSize(39, 18)
-					timer.Simple(0, function() btn2:SetPos(panel:GetWide() - btn2:GetWide() - btn:GetWide() - 6, 24) end)
-
-					function btn2:DoClick()
-						RunConsoleCommand("wire_expression_reset", v:EntIndex())
-					end
+				function panel:PerformLayout(width)
+					local right = width - 4
+					download:SetPos(right - download:GetWide(), 4)
+					upload:SetPos(right - download:GetWide() - upload:GetWide() - 2, 4)
+					halt:SetPos(right - halt:GetWide(), 24)
+					reset:SetPos(right - halt:GetWide() - reset:GetWide() - 2, 24)
 				end
 			end
 		end
 
-		dlist2:SetTall(size + 2)
-		dlist:InvalidateLayout()
+		chip_list:InvalidateLayout()
 	end
 
-	local update_all = vgui.Create("DButton")
-	update_all:SetText("Update List (Show all)")
-	dlist:AddItem(update_all)
-	update_all.DoClick = function(pnl) update_list:DoClick(true) end
+	function update_all:DoClick()
+		update_list:DoClick(true)
+	end
 end
 
 -- used with color-circles
