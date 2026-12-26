@@ -1240,7 +1240,7 @@ local function track_chip_usage(label, chip, name, owner)
 		local extra = usage > 0.33 and string.format(" (+%i%%)", math.Round(usage * 100)) or ""
 
 		self:SetText(string.format(
-			"Name: %s\nEntIndex: %d\n%s\nCPU Time: %ius\nOPS: %i, %i%%%s",
+			"Name: %s\nEntIndex: %d\n%s\nCPU Time: %ius\nOPS: %i (%i%%)%s",
 			name, index, owner, data.timebench * 1000000, data.prfbench, data.prfbench / soft_quota:GetInt() * 100, extra
 		))
 	end
@@ -1572,7 +1572,7 @@ function Editor:InitControlPanel(frame)
 				local str = string.format("Name: %s\n%s\nEntity index: %d", name, owner_str, idx)
 
 				if LocalPlayer():IsAdmin() then
-					str = str .. "\nCPU Time: 0us\nOPS: 0, 0%"
+					str = str .. "\nCPU Time: 0us\nOPS: 0 (0%)"
 					track_chip_usage(label, v, name, owner_str)
 				end
 
