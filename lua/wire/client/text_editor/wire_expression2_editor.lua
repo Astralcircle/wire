@@ -1404,8 +1404,8 @@ function Editor:InitControlPanel(frame)
 	tab_size:SetConVar("wire_expression2_editor_tab_size")
 
 	checkbox("Insert spaces instead of tabs", "wire_expression2_editor_insert_spaces")
-	checkbox("Auto-detect indentation", "wire_expression2_editor_detect_indentation", "Use the most common indentation in this tab. If tied, use the setting above.")
 	checkbox("Increase indentation after an opening brace", "wire_expression2_autoindent")
+	checkbox("Auto-detect indentation", "wire_expression2_editor_detect_indentation", "Use the most common indentation in this file.")
 
 	section("Autocomplete")
 	checkbox("Enable autocomplete", "wire_expression2_autocomplete")
