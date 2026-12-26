@@ -1287,7 +1287,7 @@ function Editor:InitControlPanel(frame)
 
 		local mixer = vgui.Create("DColorMixer", mix_panel)
 		mixer:Dock(FILL)
-		mixer:SetPalette(true)
+		mixer:SetPalette(false)
 		mixer:SetAlphaBar(true)
 		mixer:SetWangs(true)
 
