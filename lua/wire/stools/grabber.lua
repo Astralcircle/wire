@@ -3,7 +3,7 @@ WireToolSetup.open( "grabber", "Grabber", "gmod_wire_grabber", nil, "Grabbers" )
 
 if CLIENT then
 	language.Add( "tool.wire_grabber.name", "Grabber Tool (Wire)" )
-	language.Add( "tool.wire_grabber.desc", "Spawns a constant grabber prop for use with the wire system." )
+	language.Add( "tool.wire_grabber.desc", "Grabs and releases the prop in front of it" )
 	language.Add( "tool.wire_grabber.right_0", "Link grabber to a prop that'll also be welded for stability" )
 	language.Add( "WireGrabberTool_Range", "Max Range:" )
 	language.Add( "WireGrabberTool_Gravity", "Disable Gravity" )

@@ -13,7 +13,7 @@ TOOL.ClientConVar = {
 
 if CLIENT then
 	language.Add( "Tool.wire_hydraulic.name", "Hydraulic Tool (Wire)" )
-	language.Add( "Tool.wire_hydraulic.desc", "Makes a controllable hydraulic" )
+	language.Add( "Tool.wire_hydraulic.desc", "Pushes two points apart or pulls them together to a set distance" )
 	language.Add( "Tool.wire_hydraulic.stretchonly", "Winch Mode (Stretch Only)" )
 	language.Add( "Tool.wire_hydraulic.stretchonly.help", "If this isn't enabled then it acts like a spring, pushing away the objects as they move closer." )
 	language.Add( "Tool.wire_hydraulic.width", "Width:" )

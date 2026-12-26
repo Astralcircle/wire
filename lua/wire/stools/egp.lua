@@ -147,7 +147,7 @@ end
 
 if CLIENT then
 	language.Add( "Tool.wire_egp.name", "E2 Graphics Processor" )
-	language.Add( "Tool.wire_egp.desc", "EGP Tool" )
+	language.Add( "Tool.wire_egp.desc", "Displays graphics drawn by Expression 2 on a screen, HUD or emitter" )
 	language.Add( "Tool.wire_egp.left_0", "Create EGP Screen/HUD/Emitter" )
 	language.Add( "Tool.wire_egp.right_0", "Link EGP HUD to vehicle" )
 	language.Add( "Tool.wire_egp.reload_0", "Open the Reload Menu for several lag fixing options" )

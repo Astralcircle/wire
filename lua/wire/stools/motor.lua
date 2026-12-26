@@ -3,7 +3,7 @@ WireToolSetup.open( "motor", "Motor", "gmod_wire_motor", nil, "Motors" )
 
 if CLIENT then
 	language.Add( "Tool.wire_motor.name", "Motor Tool (Wire)" )
-	language.Add( "Tool.wire_motor.desc", "Makes a controllable motor" )
+	language.Add( "Tool.wire_motor.desc", "Rotates one prop around an axle with adjustable torque and direction" )
 	language.Add( "WireMotorTool_torque", "Torque:" )
 	language.Add( "WireMotorTool_friction", "Hinge Friction:" )
 	language.Add( "WireMotorTool_nocollide", "No Collide" )

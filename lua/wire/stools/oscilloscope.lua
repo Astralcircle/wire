@@ -3,7 +3,7 @@ WireToolSetup.open( "oscilloscope", "Oscilloscope", "gmod_wire_oscilloscope", ni
 
 if CLIENT then
 	language.Add( "tool.wire_oscilloscope.name", "Oscilloscope Tool (Wire)" )
-	language.Add( "tool.wire_oscilloscope.desc", "Spawns an oscilloscope that displays line graphs." )
+	language.Add( "tool.wire_oscilloscope.desc", "Plots the X and Y inputs as a continuous line on a screen" )
 	language.Add( "tool.wire_oscilloscope.interactive", "Interactive (if available):" )
 	TOOL.Information = { { name = "left", text = "Create/Update " .. TOOL.Name } }
 

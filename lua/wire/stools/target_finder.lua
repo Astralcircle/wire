@@ -3,13 +3,13 @@ WireToolSetup.open( "target_finder", "Target Finder", "gmod_wire_target_finder",
 
 if CLIENT then
 	language.Add( "Tool.wire_target_finder.name", "Target Finder Beacon Tool (Wire)" )
-	language.Add( "Tool.wire_target_finder.desc", "Spawns a target finder beacon for use with the wire system." )
+	language.Add( "Tool.wire_target_finder.desc", "Finds and tracks nearby entities that match your filters" )
 
 	language.Add( "WireTargetFinderTool_minrange", "Minimum Range:" )
 	language.Add( "WireTargetFinderTool_maxrange", "Maximum Range:" )
 	language.Add( "WireTargetFinderTool_maxtargets", "Maximum number of targets to track:" )
 	language.Add( "WireTargetFinderTool_MaxBogeys", "Max number of bogeys (closest):" )
-	language.Add( "WireTargetFinderTool_MaxBogeys_desc", "Set to 0 for all within range, this needs to be atleast as many as Max Targets." )
+	language.Add( "WireTargetFinderTool_MaxBogeys_desc", "Set to 0 for all targets in range, or use a value at least as high as Max Targets" )
 	language.Add( "WireTargetFinderTool_players", "Target players" )
 	language.Add( "WireTargetFinderTool_notowner", "Do not target owner" )
 	language.Add( "WireTargetFinderTool_notownersstuff", "Do not target owner's stuff" )
@@ -23,7 +23,7 @@ if CLIENT then
 	language.Add( "WireTargetFinderTool_vehicles", "Target Vehicles" )
 	language.Add( "WireTargetFinderTool_rpgs", "Target RPGs" )
 	language.Add( "WireTargetFinderTool_PaintTarget", "Paint Target" )
-	language.Add( "WireTargetFinderTool_PaintTarget_desc", "Paints currently selected target(s)." )
+	language.Add( "WireTargetFinderTool_PaintTarget_desc", "Paints currently selected target(s)" )
 	language.Add( "WireTargetFinderTool_casesen", "Case Sensitive" )
 	language.Add( "WireTargetFinderTool_playername", "Name(s) Filter:" )
 	language.Add( "WireTargetFinderTool_entity", "Entity Name(s):" )

@@ -3,7 +3,7 @@ WireToolSetup.open( "lever", "Lever", "gmod_wire_lever", nil, "Levers" )
 
 if CLIENT then
 	language.Add( "tool.wire_lever.name", "Lever Tool (Wire)" )
-	language.Add( "tool.wire_lever.desc", "Spawns a Lever for use with the wire system." )
+	language.Add( "tool.wire_lever.desc", "Converts the lever's position into a value within a set range" )
 	language.Add( "tool.wire_lever.minvalue", "Min Value:" )
 	language.Add( "tool.wire_lever.maxvalue", "Max Value:" )
 	TOOL.Information = { { name = "left", text = "Create/Update " .. TOOL.Name } }

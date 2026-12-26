@@ -3,7 +3,7 @@ WireToolSetup.open("painter", "Painter", "gmod_wire_painter", nil, "Painters")
 
 if CLIENT then
 	language.Add("tool.wire_painter.name", "Painter Tool (Wire)")
-	language.Add("tool.wire_painter.desc", "Spawns a painter for use with the wire system.")
+	language.Add("tool.wire_painter.desc", "Applies a decal where its beam hits a surface")
 	language.Add("tool.wire_painter.maxrange", "Range:")
 	TOOL.Information = { { name = "left", text = "Create/Update " .. TOOL.Name } }
 

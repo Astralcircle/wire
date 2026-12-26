@@ -3,7 +3,7 @@ WireToolSetup.open( "waypoint", "Waypoint", "gmod_wire_waypoint", nil, "Waypoint
 
 if ( CLIENT ) then
 	language.Add( "Tool.wire_waypoint.name", "Waypoint Beacon Tool (Wire)" )
-	language.Add( "Tool.wire_waypoint.desc", "Spawns a waypoint beacon for use with the wire system." )
+	language.Add( "Tool.wire_waypoint.desc", "Directs a Beacon Sensor to the next waypoint when it comes within range" )
 	language.Add( "WireWaypointTool_range", "Range:" )
 	language.Add( "WireWaypointTool_alink", "Auto-link previous" )
 	TOOL.Information = {

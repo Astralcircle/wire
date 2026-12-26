@@ -3,7 +3,7 @@ WireToolSetup.open( "hologrid", "HoloGrid", "gmod_wire_hologrid", nil, "HoloGrid
 
 if CLIENT then
 	language.Add( "tool.wire_hologrid.name", "Holographic Grid Tool (Wire)" )
-	language.Add( "tool.wire_hologrid.desc", "The grid to aid in holographic projections" )
+	language.Add( "tool.wire_hologrid.desc", "Sets a linked HoloEmitter to use local or world coordinates" )
 	language.Add( "Tool_wire_hologrid_usegps", "Use GPS coordinates" )
 
 	TOOL.Information = {

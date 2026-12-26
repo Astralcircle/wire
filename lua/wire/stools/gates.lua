@@ -10,7 +10,7 @@ if CLIENT then
 	----------------------------------------------------------------------------------------------------
 
 	language.Add( "Tool.wire_gates.name", "Gates Tool (Wire)" )
-	language.Add( "Tool.wire_gates.desc", "Spawns gates for use with the wire system." )
+	language.Add( "Tool.wire_gates.desc", "Processes signals with logic, math, timing and other gates" )
 
 	TOOL.ClientConVar["model"] = "models/jaanus/wiretool/wiretool_gate.mdl"
 	TOOL.ClientConVar["parent"] = 0

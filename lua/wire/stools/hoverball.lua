@@ -3,7 +3,7 @@ WireToolSetup.open( "hoverball", "Hoverball", "gmod_wire_hoverball", nil, "Hover
 
 if CLIENT then
 	language.Add( "tool.wire_hoverball.name", "Wired Hoverball Tool" )
-	language.Add( "tool.wire_hoverball.desc", "Spawns a hoverball for use with the wire system." )
+	language.Add( "tool.wire_hoverball.desc", "Holds a contraption at a target height and lets you raise or lower it" )
 	language.Add( "tool.wire_hoverball.starton", "Create with hover mode on" )
 	TOOL.Information = { { name = "left", text = "Create/Update " .. TOOL.Name } }
 end

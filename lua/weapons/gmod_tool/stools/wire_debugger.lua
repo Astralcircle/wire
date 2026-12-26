@@ -6,7 +6,7 @@ TOOL.Tab			= "Wire"
 
 if ( CLIENT ) then
 	language.Add( "Tool.wire_debugger.name", "Debugging Tool" )
-	language.Add( "Tool.wire_debugger.desc", "Shows selected components info on the HUD." )
+	language.Add( "Tool.wire_debugger.desc", "Shows the input and output values of selected components on the HUD" )
 	language.Add( "Tool.wire_debugger.left", "Add component to HUD" )
 	language.Add( "Tool.wire_debugger.right", "Remove component from HUD" )
 	language.Add( "Tool.wire_debugger.reload", "Clear HUD" )

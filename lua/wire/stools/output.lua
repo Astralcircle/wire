@@ -3,7 +3,7 @@ WireToolSetup.open( "output", "Numpad Output", "gmod_wire_output", nil, "Numpad 
 
 if CLIENT then
 	language.Add( "Tool.wire_output.name", "Output Tool (Wire)" )
-	language.Add( "Tool.wire_output.desc", "Spawns an output for use with the wire system." )
+	language.Add( "Tool.wire_output.desc", "Uses a Wire signal to activate or release a numpad binding" )
 	language.Add( "Tool.wire_output.keygroup", "Key:" )
 	TOOL.Information = { { name = "left", text = "Create/Update " .. TOOL.Name } }
 

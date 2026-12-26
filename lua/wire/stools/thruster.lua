@@ -3,7 +3,7 @@ WireToolSetup.open( "thruster", "Thruster", "gmod_wire_thruster", nil, "Thruster
 
 if CLIENT then
 	language.Add( "tool.wire_thruster.name", "Thruster Tool (Wire)" )
-	language.Add( "tool.wire_thruster.desc", "Spawns a thruster for use with the wire system." )
+	language.Add( "tool.wire_thruster.desc", "Applies thrust along a fixed axis with strength set by the input" )
 	language.Add( "WireThrusterTool_Model", "Model:" )
 	language.Add( "WireThrusterTool_force", "Force multiplier:" )
 	language.Add( "WireThrusterTool_force_min", "Input threshold:" )

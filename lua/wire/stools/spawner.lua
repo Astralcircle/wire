@@ -9,7 +9,7 @@ TOOL.ClientConVar = {
 
 if CLIENT then
 	language.Add( "Tool.wire_spawner.name", "Prop Spawner (Wire)" )
-	language.Add( "Tool.wire_spawner.desc", "Spawns a prop at a pre-defined location" )
+	language.Add( "Tool.wire_spawner.desc", "Turns a prop into a spawner that creates copies on demand" )
 	TOOL.Information = { { name = "left", text = "Click a prop to turn it into a " .. TOOL.Name } }
 end
 

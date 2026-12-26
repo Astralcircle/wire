@@ -3,7 +3,7 @@ WireToolSetup.open( "indicator", "Indicator", "gmod_wire_indicator", nil, "Indic
 
 if CLIENT then
 	language.Add( "tool.wire_indicator.name", "Indicator Tool (Wire)" )
-	language.Add( "tool.wire_indicator.desc", "Spawns a indicator for use with the wire system." )
+	language.Add( "tool.wire_indicator.desc", "Fades between two colors as the input value changes" )
 	language.Add( "ToolWireIndicator_a_value", "A Value:" )
 	language.Add( "ToolWireIndicator_a_colour", "A Colour:" )
 	language.Add( "ToolWireIndicator_b_value", "B Value:" )

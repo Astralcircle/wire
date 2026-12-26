@@ -6,7 +6,7 @@ TOOL.GhostMin = "x"
 
 if CLIENT then
 	language.Add( "tool.wire_7seg.name", "7-Segment Display Tool" )
-	language.Add( "tool.wire_7seg.desc", "Spawns 7 indicators for numeric display with the wire system." )
+	language.Add( "tool.wire_7seg.desc", "Displays a digit using seven individually wired segments" )
 	language.Add( "ToolWire7Seg_a_colour", "Off Colour:" )
 	language.Add( "ToolWire7Seg_b_colour", "On Colour:" )
 	language.Add( "ToolWire7SegTool_worldweld", "Allow weld to world" )

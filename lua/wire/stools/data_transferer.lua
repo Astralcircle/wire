@@ -3,7 +3,7 @@ WireToolSetup.open( "data_transferer", "Transferer", "gmod_wire_data_transferer"
 
 if ( CLIENT ) then
 	language.Add( "Tool.wire_data_transferer.name", "Data Transferer Tool (Wire)" )
-	language.Add( "Tool.wire_data_transferer.desc", "Spawns a data transferer." )
+	language.Add( "Tool.wire_data_transferer.desc", "Sends or receives eight values over a beam" )
 	language.Add( "WireDataTransfererTool_data_transferer", "Data Transferer:" )
 	language.Add( "WireDataTransfererTool_Range", "Max Range:" )
 	language.Add( "WireDataTransfererTool_DefaultZero","Default To Zero")

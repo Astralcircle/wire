@@ -3,7 +3,7 @@ WireToolSetup.open("rt_camera", "RT Camera", "gmod_wire_rt_camera", nil, "RT Cam
 
 if CLIENT then
     language.Add("tool.wire_rt_camera.name", "Render-Target Camera")
-    language.Add("tool.wire_rt_camera.desc", "Places Render Target cameras")
+    language.Add("tool.wire_rt_camera.desc", "Provides a live camera feed for RT Screens")
     TOOL.Information = { { name = "left", text = "Create/Update " .. TOOL.Name } }
 
     language.Add("tool.wire_rt_camera.settings.hint_serverside", "Following settings are server-side, they are stored during duplication and changes to them are visible to all clients")

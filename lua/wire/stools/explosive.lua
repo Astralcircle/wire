@@ -25,7 +25,7 @@ TOOL.ReloadSetsModel = true
 
 if ( CLIENT ) then
 	language.Add( "Tool.wire_explosive.name", "Wired Explosives Tool" )
-	language.Add( "Tool.wire_explosive.desc", "Creates a variety of different explosives for wire system." )
+	language.Add( "Tool.wire_explosive.desc", "Creates a charge with adjustable health, fuse time and blast radius" )
 	language.Add( "Tool.wire_explosive.trigger", "Trigger value:" )
 	language.Add( "Tool.wire_explosive.damage", "Damage:" )
 	language.Add( "Tool.wire_explosive.radius", "Blast radius:" )

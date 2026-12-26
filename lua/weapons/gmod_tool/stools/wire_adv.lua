@@ -12,8 +12,8 @@ TOOL.Tab		= "Wire"
 
 if CLIENT then
 	language.Add( "Tool.wire_adv.name", "Wiring Tool" )
-	language.Add( "Tool.wire_adv.desc", "Connect things with wires. (Press Shift+F to switch to the debugger tool)" )
-	language.Add( "Tool.wire_adv.desc2", "Used to connect wirable props." )
+	language.Add( "Tool.wire_adv.desc", "Connect outputs to inputs (Press Shift+F to switch to the debugger tool)" )
+	language.Add( "Tool.wire_adv.desc2", "Connect outputs to inputs with wires" )
 	language.Add( "WireTool_width", "Width:" )
 	language.Add( "WireTool_material", "Material:" )
 	language.Add( "WireTool_colour", "Colour:" )

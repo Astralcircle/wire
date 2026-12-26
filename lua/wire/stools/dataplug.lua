@@ -3,7 +3,7 @@ WireToolSetup.open( "dataplug", "Data - Plug/Socket", "gmod_wire_datasocket", ni
 
 if ( CLIENT ) then
 	language.Add( "Tool.wire_dataplug.name", "Data Plug Tool (Wire)" )
-	language.Add( "Tool.wire_dataplug.desc", "Spawns plugs and sockets for use with the hi-speed wire system." )
+	language.Add( "Tool.wire_dataplug.desc", "Connects high-speed memory devices through a detachable plug and socket" )
 	language.Add( "sboxlimit_wire_dataplugs", "You've hit plugs limit!" )
 	language.Add( "sboxlimit_wire_datasockets", "You've hit sockets limit!" )
 	language.Add( "undone_wiredataplug", "Undone Wire Data Plug" )

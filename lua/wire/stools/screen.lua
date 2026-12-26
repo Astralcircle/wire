@@ -3,7 +3,7 @@ WireToolSetup.open( "screen", "Screen", "gmod_wire_screen", nil, "Screens" )
 
 if CLIENT then
 	language.Add( "tool.wire_screen.name", "Screen Tool (Wire)" )
-	language.Add( "tool.wire_screen.desc", "Spawns a screen that display values." )
+	language.Add( "tool.wire_screen.desc", "Displays one or two numeric inputs with custom labels" )
 	language.Add("Tool_wire_screen_singlevalue", "Only one value")
 	language.Add("Tool_wire_screen_singlebigfont", "Use bigger font for single-value screen")
 	language.Add("Tool_wire_screen_texta", "Text A:")

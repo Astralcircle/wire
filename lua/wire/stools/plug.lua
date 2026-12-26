@@ -8,7 +8,7 @@ if (SERVER) then
 
 else
 	language.Add( "Tool.wire_plug.name", "Plug & Socket Tool (Wire)" )
-	language.Add( "Tool.wire_plug.desc", "Spawns plugs and sockets for use with the wire system." )
+	language.Add( "Tool.wire_plug.desc", "Transfers eight signals or an array through a detachable plug and socket" )
 	language.Add( "sboxlimit_wire_plugs", "You've hit the Wire Plugs limit!" )
 	language.Add( "sboxlimit_wire_sockets", "You've hit the Wire Sockets limit!" )
 	language.Add( "undone_wireplug", "Undone Wire Plug" )

@@ -3,7 +3,7 @@ WireToolSetup.open( "data_store", "Store", "gmod_wire_data_store", nil, "Data St
 
 if ( CLIENT ) then
 	language.Add( "Tool.wire_data_store.name", "Data Store Tool (Wire)" )
-	language.Add( "Tool.wire_data_store.desc", "Spawns a data store." )
+	language.Add( "Tool.wire_data_store.desc", "Stores eight values that a Transferer can read or overwrite" )
 	language.Add( "WireDataStoreTool_data_store", "Data Store:" )
 	TOOL.Information = { { name = "left", text = "Create/Update " .. TOOL.Name } }
 

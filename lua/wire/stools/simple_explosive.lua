@@ -3,7 +3,7 @@ WireToolSetup.open( "simple_explosive", "Explosives (Simple)", "gmod_wire_simple
 
 if CLIENT then
 	language.Add( "tool.wire_simple_explosive.name", "Simple Wired Explosives Tool" )
-	language.Add( "tool.wire_simple_explosive.desc", "Creates a simple explosives for wire system." )
+	language.Add( "tool.wire_simple_explosive.desc", "Explodes when the Detonate input matches the chosen trigger value" )
 	language.Add( "Tool.simple_explosive.model", "Model:" )
 	language.Add( "Tool.simple_explosive.trigger", "Trigger value:" )
 	language.Add( "Tool.simple_explosive.damage", "Damage:" )

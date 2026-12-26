@@ -3,7 +3,7 @@ WireToolSetup.open( "digitalscreen", "Digital Screen", "gmod_wire_digitalscreen"
 
 if CLIENT then
 	language.Add( "tool.wire_digitalscreen.name", "Digital Screen Tool (Wire)" )
-	language.Add( "tool.wire_digitalscreen.desc", "Spawns a digital screen, which can be used to draw pixel by pixel." )
+	language.Add( "tool.wire_digitalscreen.desc", "Draws individual pixels at the specified X and Y coordinates" )
 	language.Add( "tool.wire_digitalscreen.interactive", "Interactive (if available):" )
 	TOOL.Information = { { name = "left", text = "Create/Update " .. TOOL.Name } }
 

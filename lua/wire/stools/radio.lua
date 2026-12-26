@@ -3,7 +3,7 @@ WireToolSetup.open( "radio", "Radio", "gmod_wire_radio", nil, "Radios" )
 
 if ( CLIENT ) then
 	language.Add( "Tool.wire_radio.name", "Radio Tool (Wire)" )
-	language.Add( "Tool.wire_radio.desc", "Spawns a radio for use with the wire system." )
+	language.Add( "Tool.wire_radio.desc", "Shares signals wirelessly with other radios on the same channel" )
 	language.Add( "WireRadioTool_channel", "Channel:" )
 	language.Add( "WireRadioTool_values", "Values:" )
 	language.Add( "WireRadioTool_secure", "Secure" )

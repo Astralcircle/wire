@@ -3,7 +3,7 @@ WireToolSetup.open( "colorer", "Colorer", "gmod_wire_colorer", nil, "Colorers" )
 
 if CLIENT then
 	language.Add( "Tool.wire_colorer.name", "Colorer Tool (Wire)" )
-	language.Add( "Tool.wire_colorer.desc", "Spawns a constant colorer prop for use with the wire system." )
+	language.Add( "Tool.wire_colorer.desc", "Reads or changes the color of the entity hit by its beam" )
 	language.Add( "WireColorerTool_colorer", "Colorer:" )
 	language.Add( "WireColorerTool_outColor", "Output Color" )
 	language.Add( "WireColorerTool_Range", "Max Range:" )

@@ -4,7 +4,7 @@ WireToolSetup.open( "textscreen", "Text Screen", "gmod_wire_textscreen", nil, "T
 
 if CLIENT then
 	language.Add("tool.wire_textscreen.name", "Text Screen Tool (Wire)" )
-	language.Add("tool.wire_textscreen.desc", "Spawns a screen that displays text." )
+	language.Add("tool.wire_textscreen.desc", "Displays text with a custom font and colors" )
 
 	language.Add("Tool_wire_textscreen_tsize", "Text size:")
 	language.Add("Tool_wire_textscreen_tjust", "Horizontal alignment:")

@@ -3,7 +3,7 @@ WireToolSetup.open( "ranger", "Ranger", "gmod_wire_ranger", nil, "Rangers" )
 
 if CLIENT then
 	language.Add( "Tool.wire_ranger.name", "Ranger Tool (Wire)" )
-	language.Add( "Tool.wire_ranger.desc", "Spawns a ranger for use with the wire system." )
+	language.Add( "Tool.wire_ranger.desc", "Measures distance along a beam and reports what it hits" )
 	language.Add( "Tool.wire_ranger.range", "Range:" )
 	language.Add( "Tool.wire_ranger.default_zero", "Default to zero" )
 	language.Add( "Tool.wire_ranger.show_beam", "Show Beam" )

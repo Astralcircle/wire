@@ -3,7 +3,7 @@ WireToolSetup.open("materializer", "Materializer", "gmod_wire_materializer", nil
 
 if CLIENT then
 	language.Add("tool.wire_materializer.name", "Materializer Tool (Wire)")
-	language.Add("tool.wire_materializer.desc", "Spawns a materializer for use with the wire system.")
+	language.Add("tool.wire_materializer.desc", "Changes the material of the entity hit by its beam")
 	language.Add("tool.wire_materializer.maxrange", "Range:")
 	TOOL.Information = { { name = "left", text = "Create/Update " .. TOOL.Name } }
 

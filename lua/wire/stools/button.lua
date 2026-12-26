@@ -3,7 +3,7 @@ WireToolSetup.open( "button", "Button", "gmod_wire_button", nil, "Buttons" )
 
 if CLIENT then
 	language.Add( "tool.wire_button.name", "Button Tool (Wire)" )
-	language.Add( "tool.wire_button.desc", "Spawns a button for use with the wire system." )
+	language.Add( "tool.wire_button.desc", "Lets players hold or toggle a button to switch between two values" )
 	language.Add( "WireButtonTool_toggle", "Toggle" )
 	language.Add( "WireButtonTool_entityout", "Output Entity" )
 	language.Add( "WireButtonTool_value_on", "Value On:" )

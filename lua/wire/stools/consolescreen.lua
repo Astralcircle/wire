@@ -3,7 +3,7 @@ WireToolSetup.open( "consolescreen", "Console Screen", "gmod_wire_consolescreen"
 
 if CLIENT then
 	language.Add( "tool.wire_consolescreen.name", "Console Screen Tool (Wire)" )
-	language.Add( "tool.wire_consolescreen.desc", "Spawns a console screen" )
+	language.Add( "tool.wire_consolescreen.desc", "Displays characters in a grid with separate text and background colors" )
 	language.Add( "tool.wire_consolescreen.interactive", "Interactive (if available):" )
 	TOOL.Information = { { name = "left", text = "Create " .. TOOL.Name } }
 

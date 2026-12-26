@@ -3,7 +3,7 @@ WireToolSetup.open( "vthruster", "Vector Thruster", "gmod_wire_vectorthruster", 
 
 if ( CLIENT ) then
 	language.Add( "Tool.wire_vthruster.name", "Vector Thruster Tool (Wire)" )
-	language.Add( "Tool.wire_vthruster.desc", "Spawns a vector thruster for use with the wire system." )
+	language.Add( "Tool.wire_vthruster.desc", "Directs thrust using a vector or pitch and yaw angles" )
 	language.Add( "WireVThrusterTool_Mode", "Mode:" )
 	language.Add( "WireVThrusterTool_Angle", "Use Yaw/Pitch Inputs Instead" )
 	language.Add( "WireVThrusterTool_LengthIsMul", "Use Vector Length for Mul" )

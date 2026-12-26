@@ -3,7 +3,7 @@ WireToolSetup.open( "textreceiver", "Text Receiver", "gmod_wire_textreceiver", n
 
 if ( CLIENT ) then
 	language.Add( "Tool.wire_textreceiver.name", "Text Receiver Tool (Wire)" )
-	language.Add( "Tool.wire_textreceiver.desc", "Spawns a text receiver for use with the wire system." )
+	language.Add( "Tool.wire_textreceiver.desc", "Reports chat messages, their senders and any matching patterns" )
 
 	language.Add( "Tool_wire_textreceiver_case_insensitive", "Case insensitive" )
 	language.Add( "Tool_wire_textreceiver_use_lua_patterns", "Use Lua Patterns" )

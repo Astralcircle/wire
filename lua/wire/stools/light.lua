@@ -3,7 +3,7 @@ WireToolSetup.open( "light", "Light", "gmod_wire_light", nil, "Lights" )
 
 if CLIENT then
 	language.Add( "tool.wire_light.name", "Light Tool (Wire)" )
-	language.Add( "tool.wire_light.desc", "Spawns a Light for use with the wire system." )
+	language.Add( "tool.wire_light.desc", "Lights up the surrounding area with a color set by RGB inputs" )
 	language.Add( "WireLightTool_RopeLength", "Rope Length:")
 	language.Add( "WireLightTool_bright", "Glow brightness:")
 	language.Add( "WireLightTool_size", "Glow size:" )

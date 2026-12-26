@@ -3,7 +3,7 @@ WireToolSetup.open( "adv_input", "Adv. Input", "gmod_wire_adv_input", nil, "Adv.
 
 if CLIENT then
 	language.Add( "tool.wire_adv_input.name", "Adv. Input Tool (Wire)" )
-	language.Add( "tool.wire_adv_input.desc", "Spawns a adv. input for use with the wire system." )
+	language.Add( "tool.wire_adv_input.desc", "Uses two keys to raise or lower a value at a set rate" )
 	language.Add( "WireAdvInputTool_keymore", "Increase:" )
 	language.Add( "WireAdvInputTool_keyless", "Decrease:" )
 	language.Add( "WireAdvInputTool_toggle", "Toggle" )

@@ -9,7 +9,7 @@ WireToolSetup.SetupLinking(true, "vehicle")
 
 if ( CLIENT ) then
 	language.Add( "Tool.wire_hudindicator.name", "Hud Indicator Tool (Wire)" )
-	language.Add( "Tool.wire_hudindicator.desc", "Spawns a Hud Indicator for use with the wire system." )
+	language.Add( "Tool.wire_hudindicator.desc", "Displays an input value as a number or gauge on the player's HUD" )
 
 	-- HUD Indicator stuff
 	language.Add( "ToolWireHudIndicator_showinhud", "Show in my HUD")

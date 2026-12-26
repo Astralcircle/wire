@@ -3,7 +3,7 @@ WireToolSetup.open( "relay", "Relay", "gmod_wire_relay", nil, "Relays" )
 
 if ( CLIENT ) then
 	language.Add( "Tool.wire_relay.name",      "Relay" )
-	language.Add( "Tool.wire_relay.desc",      "Spawns a multi pole, multi throw relay switch." )
+	language.Add( "Tool.wire_relay.desc",      "Routes a selected group of inputs to the outputs" )
 	language.Add( "WireRelayTool_keygroup1",   "Input 1 Key:" )
 	language.Add( "WireRelayTool_keygroup2",   "Input 2 Key:" )
 	language.Add( "WireRelayTool_keygroup3",   "Input 3 Key:" )

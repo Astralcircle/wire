@@ -4,7 +4,7 @@ WireToolSetup.open( "eyepod", "Eye Pod", "gmod_wire_eyepod", nil, "Eye Pods" )
 if ( CLIENT ) then
 	--tool hud lang
 	language.Add( "Tool.wire_eyepod.name", "Eye Pod Tool (Wire)" )
-	language.Add( "Tool.wire_eyepod.desc", "Spawns an Eye Pod Mouse Controller." )
+	language.Add( "Tool.wire_eyepod.desc", "Converts the driver's mouse movement into X and Y outputs" )
 
 	--panel control lang
 	language.Add( "WireEyePod_DefaultToZero", "Default Outputs To Zero When Inactive" )

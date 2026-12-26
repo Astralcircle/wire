@@ -3,7 +3,7 @@ WireToolSetup.open( "cam", "Cam Controller", "gmod_wire_cameracontroller", nil, 
 
 if ( CLIENT ) then
 	language.Add( "Tool.wire_cam.name", "Cam Controller Tool (Wire)" )
-	language.Add( "Tool.wire_cam.desc", "Spawns a constant Cam Controller prop for use with the wire system." )
+	language.Add( "Tool.wire_cam.desc", "Controls the position and angle of a player's view" )
 	language.Add( "Tool.wire_cam.parentlocal", "Coordinates local to parent" )
 	language.Add( "Tool.wire_cam.freemove", "Free movement" )
 	language.Add( "Tool.wire_cam.automove", "Client side movement" )

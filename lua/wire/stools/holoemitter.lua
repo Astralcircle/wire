@@ -3,9 +3,9 @@ WireToolSetup.open( "holoemitter", "HoloEmitter", "gmod_wire_holoemitter", nil, 
 
 if CLIENT then
 	language.Add( "tool.wire_holoemitter.name", "Holographic Emitter Tool (Wire)" )
-	language.Add( "tool.wire_holoemitter.desc", "The emitter required for holographic projections" )
+	language.Add( "tool.wire_holoemitter.desc", "Projects colored points and lines in 3D space" )
 	language.Add( "Tool.wire_holoemitter.fadetime", "Max fade time" )
-	language.Add( "Tool.wire_holoemitter.fadetime.description", "Client side max fade time. Set to 0 to never fade (WARNING: May cause FPS issues if set to 0 or too high)." )
+	language.Add( "Tool.wire_holoemitter.fadetime.description", "Client side max fade time. Set to 0 to never fade (WARNING: May cause FPS issues if set to 0 or too high)" )
 	language.Add( "Tool.wire_holoemitter.keeplatestdot", "Keep latest dot indefinitely (prevent fading)." )
 	TOOL.Information = {
 		{ name = "left_0", stage = 0, text = "Create emitter" },

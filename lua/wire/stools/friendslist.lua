@@ -3,7 +3,7 @@ WireToolSetup.open( "friendslist", "Friends List", "gmod_wire_friendslist", nil,
 
 if CLIENT then
 	language.Add( "tool.wire_friendslist.name", "Friends List Tool (Wire)" )
-	language.Add( "tool.wire_friendslist.desc", "Spawns a friends list entity for use with the wire system." )
+	language.Add( "tool.wire_friendslist.desc", "Checks players against your friends list and shows who's online" )
 
 	TOOL.Information = {
 		{ name = "left", text = "Create/Update " .. TOOL.Name },

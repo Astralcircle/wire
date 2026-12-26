@@ -3,7 +3,7 @@ WireToolSetup.open( "characterlcd", "Character LCD", "gmod_wire_characterlcd", n
 
 if CLIENT then
 	language.Add( "tool.wire_characterlcd.name", "Character LCD Tool (Wire)" )
-	language.Add( "tool.wire_characterlcd.desc", "Spawns a Character LCD, which can be used to display text" )
+	language.Add( "tool.wire_characterlcd.desc", "Displays text by writing character codes to individual cells" )
 	language.Add( "tool.wire_characterlcd.bgcolor", "Background color:" )
 	language.Add( "tool.wire_characterlcd.fgcolor", "Text color:" )
 	language.Add( "tool.wire_characterlcd.interactive", "Interactive (if available):" )

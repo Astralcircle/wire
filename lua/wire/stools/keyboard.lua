@@ -3,7 +3,7 @@ WireToolSetup.open( "keyboard", "Keyboard", "gmod_wire_keyboard", nil, "Keyboard
 
 if ( CLIENT ) then
 	language.Add( "Tool.wire_keyboard.name", "Wired Keyboard Tool (Wire)" )
-	language.Add( "Tool.wire_keyboard.desc", "Spawns a keyboard input for use with the hi-speed wire system." )
+	language.Add( "Tool.wire_keyboard.desc", "Outputs text and individual key codes as a player types" )
 	language.Add( "Tool.wire_keyboard.leavekey", "Leave Key" )
 
 	WireToolSetup.setToolMenuIcon("icon16/keyboard.png")

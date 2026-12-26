@@ -3,7 +3,7 @@ WireToolSetup.open( "rom", "Memory - ROM", "gmod_wire_dhdd", nil, "Memory ROMs" 
 
 if CLIENT then
 	language.Add( "Tool.wire_rom.name", "ROM Tool (Wire)" )
-	language.Add( "Tool.wire_rom.desc", "Spawns a ROM chip" )
+	language.Add( "Tool.wire_rom.desc", "Stores data you can protect from changes by disabling AllowWrite" )
 
 	language.Add( "Tool.wire_rom.note", "ROM size will depend on written data.\nThe maximum size is 256 KB." )
 
