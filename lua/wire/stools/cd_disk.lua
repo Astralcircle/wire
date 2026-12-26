@@ -16,7 +16,7 @@ if (CLIENT) then
 		{ name = "right", text = "Change model" },
 	}
 
-	WireToolSetup.setToolMenuIcon( "venompapa/wirecd/wirecd" )
+	WireToolSetup.setToolMenuIcon( "icon16/cd.png" )
 end
 WireToolSetup.BaseLang()
 WireToolSetup.SetupMax( 20 )

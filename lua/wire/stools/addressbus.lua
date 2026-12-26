@@ -5,6 +5,8 @@ if ( CLIENT ) then
 	language.Add( "Tool.wire_addressbus.name", "Address bus tool (Wire)" )
 	language.Add( "Tool.wire_addressbus.desc", "Spawns an address bus. Address spaces may overlap!" )
 	TOOL.Information = { { name = "left", text = "Create/Update address bus" } }
+
+	WireToolSetup.setToolMenuIcon( "icon16/chart_organisation.png" )
 end
 WireToolSetup.BaseLang()
 WireToolSetup.SetupMax( 20 )

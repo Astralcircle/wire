@@ -5,6 +5,8 @@ if ( CLIENT ) then
 	language.Add( "Tool.wire_locator.name", "Locator Beacon Tool (Wire)" )
 	language.Add( "Tool.wire_locator.desc", "Spawns a locator beacon for use with the wire system." )
 	TOOL.Information = { { name = "left", text = "Create/Update " .. TOOL.Name } }
+
+	WireToolSetup.setToolMenuIcon( "icon16/map.png" )
 end
 WireToolSetup.BaseLang()
 WireToolSetup.SetupMax( 30 )

@@ -15,6 +15,8 @@ if ( CLIENT ) then
 		{ name = "left", text = "Create/Update " .. TOOL.Name },
 		{ name = "right", text = "Create/Update Plug" },
 	}
+
+	WireToolSetup.setToolMenuIcon( "icon16/database_connect.png" )
 end
 
 WireToolSetup.BaseLang()

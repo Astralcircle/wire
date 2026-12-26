@@ -10,6 +10,8 @@ if ( CLIENT ) then
 		{ name = "left", text = "Create/Update " .. TOOL.Name },
 		{ name = "right", text = "Create CD lock (to keep CD in same spot)" },
 	}
+
+	WireToolSetup.setToolMenuIcon( "icon16/cd_burn.png" )
 end
 
 WireToolSetup.BaseLang()

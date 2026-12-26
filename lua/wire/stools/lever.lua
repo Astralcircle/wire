@@ -7,6 +7,8 @@ if CLIENT then
 	language.Add( "tool.wire_lever.minvalue", "Min Value:" )
 	language.Add( "tool.wire_lever.maxvalue", "Max Value:" )
 	TOOL.Information = { { name = "left", text = "Create/Update " .. TOOL.Name } }
+
+	WireToolSetup.setToolMenuIcon( "icon16/joystick.png" )
 end
 WireToolSetup.BaseLang()
 WireToolSetup.SetupMax( 10 )

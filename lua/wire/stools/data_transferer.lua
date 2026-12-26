@@ -10,6 +10,8 @@ if ( CLIENT ) then
 	language.Add( "WireDataTransfererTool_IgnoreZero","Ignore Zero")
 	language.Add( "WireDataTransfererTool_Model", "Choose a Model:")
 	TOOL.Information = { { name = "left", text = "Create/Update " .. TOOL.Name } }
+
+	WireToolSetup.setToolMenuIcon( "icon16/transmit_go.png" )
 end
 WireToolSetup.BaseLang()
 WireToolSetup.SetupMax( 20 )

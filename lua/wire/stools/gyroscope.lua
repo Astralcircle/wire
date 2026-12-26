@@ -6,6 +6,8 @@ if CLIENT then
 	language.Add( "Tool.wire_gyroscope.desc", "Spawns a gyroscope for use with the wire system." )
 	language.Add( "Tool.wire_gyroscope.out180", "Output -180 to 180 instead of 0 to 360" )
 	TOOL.Information = { { name = "left", text = "Create/Update " .. TOOL.Name } }
+
+	WireToolSetup.setToolMenuIcon( "icon16/arrow_refresh.png" )
 end
 WireToolSetup.BaseLang()
 WireToolSetup.SetupMax( 10 )

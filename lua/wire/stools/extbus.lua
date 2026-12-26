@@ -5,6 +5,8 @@ if ( CLIENT ) then
 	language.Add( "Tool.wire_extbus.name", "Extended bus tool (Wire)" )
 	language.Add( "Tool.wire_extbus.desc", "Spawns an extended bus (programmable address bus)" )
 	TOOL.Information = { { name = "left", text = "Create/Update extended bus" } }
+
+	WireToolSetup.setToolMenuIcon( "icon16/sitemap_color.png" )
 end
 WireToolSetup.BaseLang()
 WireToolSetup.SetupMax( 20 )

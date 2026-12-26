@@ -5,6 +5,8 @@ if ( CLIENT ) then
 	language.Add( "Tool.wire_datarate.name", "Data transfer bus tool (Wire)" )
 	language.Add( "Tool.wire_datarate.desc", "Spawns a data transferrer. Data transferrer acts like identity gate for hi-speed and regular links" )
 	TOOL.Information = { { name = "left", text = "Create/Update data transferrer" } }
+
+	WireToolSetup.setToolMenuIcon( "icon16/arrow_switch.png" )
 end
 WireToolSetup.BaseLang()
 WireToolSetup.SetupMax( 20 )
