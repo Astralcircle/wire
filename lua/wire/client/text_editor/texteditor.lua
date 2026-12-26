@@ -33,6 +33,7 @@ local draw_RoundedBox = draw.RoundedBox
 
 local tab_size_cvar = CreateClientConVar("wire_expression2_editor_tab_size", "4", true, false, "Tab width in columns", 1, 16)
 local insert_spaces = CreateClientConVar("wire_expression2_editor_insert_spaces", "0", true, false)
+local detect_indentation = CreateClientConVar("wire_expression2_editor_detect_indentation", "1", true, false)
 
 local line_layout = {}
 line_layout.__index = line_layout
@@ -431,6 +432,7 @@ function EDITOR:Init()
 	self:SetCursor("beam")
 
 	self.Rows = { "" }
+	self.IndentScore = 0
 	self.Caret = { 1, 1 }
 	self.Start = { 1, 1 }
 	self.Scroll = { 1, 1 }
@@ -737,8 +739,26 @@ function EDITOR:OnMouseReleased(code)
 	end
 end
 
+-- Each nonblank indented line votes for spaces (+1) or tabs (-1).
+local function indent_score(rows, first, last)
+	local score = 0
+
+	for i = first, last do
+		local row = rows[i]
+
+		if string_match(row, "^ +%S") then
+			score = score + 1
+		elseif string_match(row, "^\t[ \t]*%S") then
+			score = score - 1
+		end
+	end
+
+	return score
+end
+
 function EDITOR:SetText(text)
 	self.Rows = string_Explode("\r?\n", text, true)
+	self.IndentScore = indent_score(self.Rows, 1, #self.Rows)
 
 	if self.Rows[#self.Rows] ~= "" then
 		self.Rows[#self.Rows + 1] = ""
@@ -1368,6 +1388,8 @@ function EDITOR:SetArea(selection, text, isundo, isredo, before, after)
 	local finish = { first + #parts - 1, #parts[#parts] + 1 }
 	parts[#parts] = parts[#parts] .. suffix
 
+	self.IndentScore = self.IndentScore - indent_score(rows, first, last) + indent_score(parts, 1, #parts)
+
 	if self.DocumentLength then
 		local length = self.DocumentLength + delta
 
@@ -1465,8 +1487,14 @@ function EDITOR:_OnLoseFocus()
 	end
 end
 
-local function indentation(column, size)
-	if insert_spaces:GetBool() then
+local function indentation(self, column, size)
+	local spaces = insert_spaces:GetBool()
+
+	if detect_indentation:GetBool() and self.IndentScore ~= 0 then
+		spaces = self.IndentScore > 0
+	end
+
+	if spaces then
 		return string_rep(" ", size - math_floor(column + 0.5) % size)
 	end
 
@@ -2293,7 +2321,7 @@ function EDITOR:Indent(shift)
 		if shift then
 			text = unindent(line)
 		else
-			text = prefix .. indentation(line:Column(#prefix + 1), line.tab_size) .. string_sub(line.text, #prefix + 1)
+			text = prefix .. indentation(self, line:Column(#prefix + 1), line.tab_size) .. string_sub(line.text, #prefix + 1)
 		end
 
 		local delta = #text - #line.text
@@ -2601,7 +2629,7 @@ function EDITOR:_OnKeyCodeTyped(code)
 				local _, closes = string_gsub(code_text, "}", "")
 
 				if opens > closes then
-					prefix = prefix .. indentation(line:Column(#prefix + 1), line.tab_size)
+					prefix = prefix .. indentation(self, line:Column(#prefix + 1), line.tab_size)
 				end
 			end
 
@@ -2688,7 +2716,7 @@ function EDITOR:_OnKeyCodeTyped(code)
 			self:Indent(shift)
 		else
 			local line = self:GetLineLayout(self.Caret[1])
-			self:SetSelection(indentation(line:Column(self.Caret[2]), line.tab_size))
+			self:SetSelection(indentation(self, line:Column(self.Caret[2]), line.tab_size))
 		end
 
 		-- signal that we want our focus back after (since TAB normally switches focus)

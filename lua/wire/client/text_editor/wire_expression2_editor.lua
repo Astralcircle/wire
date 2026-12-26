@@ -1399,6 +1399,13 @@ function Editor:InitControlPanel(frame)
 	insert_spaces:SetText("Insert spaces instead of tabs")
 	insert_spaces:SizeToContents()
 
+	local detect_indentation = vgui.Create("DCheckBoxLabel")
+	dlist:AddItem(detect_indentation)
+	detect_indentation:SetConVar("wire_expression2_editor_detect_indentation")
+	detect_indentation:SetText("Auto-detect indentation")
+	detect_indentation:SizeToContents()
+	detect_indentation:SetTooltip("Use the most common indentation in this tab. If neither style wins, use the setting above.")
+
 	local label = vgui.Create("DLabel")
 	dlist:AddItem(label)
 	label:SetText("Auto completion options")
